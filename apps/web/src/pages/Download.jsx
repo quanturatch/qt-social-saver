@@ -160,7 +160,7 @@ function Instructions({ os }) {
           <div className="notice">
             <h3>macOS security notice</h3>
             <p>The app is not notarized, so macOS can say it is damaged or not supported. In Privacy & Security, allow the app. Or, in Terminal:</p>
-            <pre>xattr -dr com.apple.quarantine "/Applications/Quantura Saver.app"</pre>
+            <pre>xattr -dr com.apple.quarantine "/Applications/Qt Social Saver.app"</pre>
             <p>You can also right-click the app and choose Open. A universal build, required on Apple silicon including Sequoia, is made on a Mac.</p>
           </div>
         </>

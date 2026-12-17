@@ -47,6 +47,7 @@ const paths = {
   play: <path d="m9 7 8 5-8 5z" />,
   arrow: <path d="M5 12h14M13 6l6 6-6 6" />,
   menu: <><path d="M4 7h16M4 12h16M4 17h16" /></>,
+  search: <><circle cx="11" cy="11" r="6" /><path d="m20 20-3.5-3.5" /></>,
   external: <><path d="M14 5h5v5" /><path d="M10 14 19 5" /><path d="M19 13v6H5V5h6" /></>,
   dot: <circle cx="12" cy="12" r="3" />,
 };

@@ -146,7 +146,7 @@ function createMock() {
       return memory.settings;
     },
     async pickDirectory() {
-      return "/home/user/Downloads/Quantura Saver";
+      return "/home/user/Downloads/Qt Social Saver";
     },
     async showPath(target) {
       return target || "";

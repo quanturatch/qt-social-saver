@@ -71,7 +71,7 @@ const articles = {
       ["ol", [
         "Open the .dmg and drag the app into Applications, or unzip the archive and move the app there.",
         "The first time, right-click the app and choose Open. You may also need to allow it in Privacy & Security.",
-        "If macOS says the app is damaged, clear quarantine: xattr -dr com.apple.quarantine \"/Applications/Quantura Saver.app\".",
+        "If macOS says the app is damaged, clear quarantine: xattr -dr com.apple.quarantine \"/Applications/Qt Social Saver.app\".",
       ]],
       ["h2", "4. Linux"],
       ["ul", [
@@ -149,7 +149,7 @@ const articles = {
     lede: "Folders, names, cookies, the tray, and how many downloads run at once.",
     blocks: [
       ["h2", "Folders"],
-      ["p", "Video, audio, and images each have a folder. On a new install they sit under Downloads / Quantura Saver."],
+      ["p", "Video, audio, and images each have a folder. On a new install they sit under Downloads / Qt Social Saver."],
       ["h2", "History"],
       ["p", "History is stored on this computer. You can turn it off or clear it. A job that was still running when the app closed is marked stopped, with that reason, the next time you open the app."],
       ["h2", "Tray"],

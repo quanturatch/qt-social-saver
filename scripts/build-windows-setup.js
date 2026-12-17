@@ -47,15 +47,15 @@ if (iconResult.status !== 0) process.exit(iconResult.status ?? 1);
 const nsi = `Unicode true
 !include "MUI2.nsh"
 
-!define APP_NAME "Quantura Saver"
+!define APP_NAME "Qt Social Saver"
 !define APP_EXE "QuanturaSaver.exe"
 !define APP_VERSION "${version}"
 !define APP_PUBLISHER "Quantura"
 
 Name "\${APP_NAME}"
 OutFile "${output}"
-InstallDir "$LOCALAPPDATA\\Quantura Saver"
-InstallDirRegKey HKCU "Software\\Quantura Saver" "InstallDir"
+InstallDir "$LOCALAPPDATA\\Qt Social Saver"
+InstallDirRegKey HKCU "Software\\Qt Social Saver" "InstallDir"
 RequestExecutionLevel user
 SetCompressor lzma
 ShowInstDetails show
@@ -68,7 +68,7 @@ ShowInstDetails show
 !insertmacro MUI_PAGE_DIRECTORY
 !insertmacro MUI_PAGE_INSTFILES
 !define MUI_FINISHPAGE_RUN "$INSTDIR\\\${APP_EXE}"
-!define MUI_FINISHPAGE_RUN_TEXT "Launch Quantura Saver"
+!define MUI_FINISHPAGE_RUN_TEXT "Launch Qt Social Saver"
 !insertmacro MUI_PAGE_FINISH
 
 !insertmacro MUI_UNPAGE_CONFIRM
@@ -82,7 +82,7 @@ Section "Install"
   CreateDirectory "$SMPROGRAMS\\\${APP_NAME}"
   CreateShortcut "$SMPROGRAMS\\\${APP_NAME}\\\${APP_NAME}.lnk" "$INSTDIR\\\${APP_EXE}"
   CreateShortcut "$DESKTOP\\\${APP_NAME}.lnk" "$INSTDIR\\\${APP_EXE}"
-  WriteRegStr HKCU "Software\\Quantura Saver" "InstallDir" "$INSTDIR"
+  WriteRegStr HKCU "Software\\Qt Social Saver" "InstallDir" "$INSTDIR"
   WriteRegStr HKCU "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\QuanturaSaver" "DisplayName" "\${APP_NAME}"
   WriteRegStr HKCU "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\QuanturaSaver" "DisplayVersion" "\${APP_VERSION}"
   WriteRegStr HKCU "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\QuanturaSaver" "Publisher" "\${APP_PUBLISHER}"
@@ -99,7 +99,7 @@ Section "Uninstall"
   RMDir "$SMPROGRAMS\\\${APP_NAME}"
   Delete "$DESKTOP\\\${APP_NAME}.lnk"
   DeleteRegKey HKCU "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\QuanturaSaver"
-  DeleteRegKey HKCU "Software\\Quantura Saver"
+  DeleteRegKey HKCU "Software\\Qt Social Saver"
 SectionEnd
 `;
 

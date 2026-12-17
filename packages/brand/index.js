@@ -1,6 +1,6 @@
 /** Change the product name, links, and donation targets here. */
 export const brand = {
-  name: "Quantura Saver",
+  name: "Qt Social Saver",
   publisher: "Quantura",
   publisherUrl: "https://quanturatech.com",
   contactEmail: "contact@quantura.com",

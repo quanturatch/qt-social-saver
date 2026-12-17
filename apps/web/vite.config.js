@@ -17,6 +17,6 @@ export default defineConfig({
       "@core": path.join(project, "packages/core/index.js"),
     },
   },
-  server: { host: "127.0.0.1", port: 5173, strictPort: true },
+  server: { host: true, port: 5173, strictPort: true },
   preview: { host: "127.0.0.1", port: 4173, strictPort: true },
 });

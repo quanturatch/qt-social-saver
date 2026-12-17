@@ -1,9 +1,10 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { brand } from "@brand";
 import { Icon } from "./icons.jsx";
+import { sitePages } from "./pages/catalog.js";
 
-const links = [
+const directLinks = [
   ["/", "Home", true],
   ["/download", "Download", true],
   ["/docs", "Documentation", false],
@@ -17,6 +18,7 @@ function applyTheme(theme) {
 
 export function Shell({ children }) {
   const [open, setOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const [theme, setTheme] = useState(() => localStorage.getItem("quantura-theme") || "light");
   const location = useLocation();
 
@@ -26,11 +28,20 @@ export function Shell({ children }) {
 
   useEffect(() => {
     setOpen(false);
+    setSearchOpen(false);
+    document.querySelectorAll("#site-nav details[open]").forEach((node) => node.removeAttribute("open"));
   }, [location.pathname]);
 
   return (
     <>
       <header className="site-header">
+        <div className="topbar">
+          <div className="bar">
+            <a href={`mailto:${brand.contactEmail}`}>{brand.contactEmail}</a>
+            <Link to="/contact">Contact</Link>
+            <Link to="/sign-in">Sign in</Link>
+          </div>
+        </div>
         <div className="bar">
           <Link to="/" className="brand">
             <img src="/logo.png" alt="" width="32" height="32" />
@@ -40,14 +51,16 @@ export function Shell({ children }) {
             <Icon name="menu" />
           </button>
           <nav id="site-nav" className={open ? "open" : ""}>
-            {links.map(([href, label, end]) => (
+            {directLinks.map(([href, label, end]) => (
               <NavLink key={href} to={href} end={end}>{label}</NavLink>
             ))}
             {brand.githubUrl ? (
               <a className="external" href={brand.githubUrl}>GitHub <Icon name="external" size={14} /></a>
             ) : null}
-            <Link className="button nav-download" to="/download">Download</Link>
           </nav>
+          <button type="button" className="theme-button" aria-label="Search pages" onClick={() => setSearchOpen(true)}>
+            <Icon name="search" />
+          </button>
           <button
             type="button"
             className="theme-button"
@@ -58,6 +71,7 @@ export function Shell({ children }) {
           </button>
         </div>
       </header>
+      {searchOpen ? <PageSearch onClose={() => setSearchOpen(false)} /> : null}
       <main>{children}</main>
       <footer className="site-footer">
         <div className="wrap">
@@ -67,6 +81,12 @@ export function Shell({ children }) {
             <span>© {new Date().getFullYear()} {brand.publisher}. All rights reserved.</span>
           </div>
           <div className="footer-links">
+            <Link to="/about">About</Link>
+            <Link to="/services">Services</Link>
+            <Link to="/pricing">Pricing</Link>
+            <Link to="/faq">FAQ</Link>
+            <Link to="/contact">Contact</Link>
+            <Link to="/careers">Careers</Link>
             <Link to="/download">Download</Link>
             <Link to="/docs">Docs</Link>
             <Link to="/privacy">Privacy</Link>
@@ -76,6 +96,45 @@ export function Shell({ children }) {
         </div>
       </footer>
     </>
+  );
+}
+
+function PageSearch({ onClose }) {
+  const [query, setQuery] = useState("");
+  const entries = useMemo(() => [
+    { href: "/", label: "Home" },
+    { href: "/download", label: "Download" },
+    { href: "/docs", label: "Documentation" },
+    { href: "/donate", label: "Donate" },
+    { href: "/privacy", label: "Privacy" },
+    { href: "/terms", label: "Terms" },
+    ...sitePages.map((page) => ({ href: page.path, label: page.title })),
+  ], []);
+  const needle = query.trim().toLowerCase();
+  const results = needle
+    ? entries.filter((item) => item.label.toLowerCase().includes(needle) || item.href.toLowerCase().includes(needle)).slice(0, 12)
+    : entries.slice(0, 6);
+
+  useEffect(() => {
+    const onKey = (event) => {
+      if (event.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
+
+  return (
+    <div className="search-layer" role="dialog" aria-modal="true" aria-label="Search pages" onClick={onClose}>
+      <div onClick={(event) => event.stopPropagation()}>
+        <input autoFocus value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search pages" aria-label="Search pages" />
+        <ul>
+          {results.map((item) => (
+            <li key={item.href}><Link to={item.href}>{item.label}</Link></li>
+          ))}
+          {results.length === 0 ? <li>No page matches.</li> : null}
+        </ul>
+      </div>
+    </div>
   );
 }
 

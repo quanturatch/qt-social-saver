@@ -1,6 +1,6 @@
-# Quantura Saver
+# Qt Social Saver
 
-Desktop app and website for saving video, audio, playlists, and image galleries. Quantura Saver is an independent project. It is a front end for [yt-dlp](https://github.com/yt-dlp/yt-dlp), [gallery-dl](https://github.com/mikf/gallery-dl), and ffmpeg.
+Desktop app and website for saving video, audio, playlists, and image galleries. Qt Social Saver is an independent project. It is a front end for [yt-dlp](https://github.com/yt-dlp/yt-dlp), [gallery-dl](https://github.com/mikf/gallery-dl), and ffmpeg.
 
 The public site at social-saver.vishax.com and the GitHub project `vishalkaleria/social-saver` describe a similar product. That repository has no open-source license. This tree does not contain their source, copy, or screenshots.
 
@@ -32,7 +32,7 @@ If that says Electron failed to install, run `node node_modules/electron/install
 Build the static site with `npm run build:web` and the packaged renderer with `npm run build:desktop`. `electron-builder.yml` requests a universal Mac build with a minimum of macOS 11, which is what Intel and Apple silicon (including Sequoia) need. Unsigned Mac builds are quarantined; after you trust the file, run:
 
 ```bash
-xattr -dr com.apple.quarantine "/Applications/Quantura Saver.app"
+xattr -dr com.apple.quarantine "/Applications/Qt Social Saver.app"
 ```
 
 Notarizing a Mac build needs your own Apple Developer certificate.

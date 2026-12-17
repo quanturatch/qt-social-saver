@@ -46,7 +46,7 @@ function readSettings() {
 
 function getSettings() {
   if (!settings) settings = readSettings();
-  const base = path.join(app.getPath("downloads"), "Quantura Saver");
+  const base = path.join(app.getPath("downloads"), "Qt Social Saver");
   if (!settings.videoDir) settings.videoDir = path.join(base, "Video");
   if (!settings.audioDir) settings.audioDir = path.join(base, "Audio");
   if (!settings.imageDir) settings.imageDir = path.join(base, "Images");
@@ -353,7 +353,7 @@ function createWindow() {
     height: 840,
     minWidth: 960,
     minHeight: 640,
-    title: "Quantura Saver",
+    title: "Qt Social Saver",
     icon: path.join(__dirname, "../public/logo.png"),
     backgroundColor: "#0c1020",
     autoHideMenuBar: true,
@@ -390,9 +390,9 @@ function createTray() {
   try {
     const image = nativeImage.createFromPath(path.join(__dirname, "../public/logo.png")).resize({ width: 16, height: 16 });
     tray = new Tray(image);
-    tray.setToolTip("Quantura Saver");
+    tray.setToolTip("Qt Social Saver");
     tray.setContextMenu(Menu.buildFromTemplate([
-      { label: "Show Quantura Saver", click: showWindow },
+      { label: "Show Qt Social Saver", click: showWindow },
       { label: "Quit", click: () => { app.isQuitting = true; app.quit(); } },
     ]));
     tray.on("click", showWindow);
