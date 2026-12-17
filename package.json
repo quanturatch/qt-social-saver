@@ -1,0 +1,31 @@
+{
+  "name": "quantura-saver",
+  "private": true,
+  "author": "Quantura <contact@quantura.com>",
+  "version": "1.0.0",
+  "description": "Desktop downloader for video, audio, playlists, and image galleries.",
+  "homepage": "https://quanturatech.com",
+  "desktopName": "quantura-saver",
+  "type": "module",
+  "main": "apps/desktop/electron/main.js",
+  "scripts": {
+    "test": "node --test packages/core/core.test.js apps/web/src/releases.test.js",
+    "dev:web": "vite --config apps/web/vite.config.js",
+    "dev:desktop": "vite --config apps/desktop/vite.config.js",
+    "build:web": "vite build --config apps/web/vite.config.js",
+    "build:desktop": "vite build --config apps/desktop/vite.config.js",
+    "release": "npm run build:desktop && CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder --win portable --linux AppImage deb --x64 --publish never && node scripts/build-windows-setup.js && node scripts/write-release-index.js",
+    "start": "electron ."
+  },
+  "dependencies": {
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-router-dom": "^7.6.2"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.5.2",
+    "electron": "^35.2.1",
+    "electron-builder": "^26.18.0",
+    "vite": "^6.3.5"
+  }
+}

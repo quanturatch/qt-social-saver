@@ -1,0 +1,9 @@
+node_modules
+dist
+release
+apps/web/dist
+apps/desktop/dist
+apps/web/public/downloads/*
+!apps/web/public/downloads/latest.json
+*.log
+.DS_Store

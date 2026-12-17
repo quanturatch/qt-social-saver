@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quantura Saver — Desktop media downloader</title>
+    <meta name="description" content="Quantura Saver downloads video, audio, playlists, and image galleries to your computer. Free for Windows, Mac, and Linux." />
+    <link rel="icon" href="/logo.png" />
+    <script>
+      try {
+        const saved = localStorage.getItem("quantura-theme") || "light";
+        const theme = saved === "system"
+          ? (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")
+          : saved;
+        document.documentElement.dataset.theme = theme;
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

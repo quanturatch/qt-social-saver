@@ -1,0 +1,27 @@
+{
+  "tag_name": "v1.0.0",
+  "name": "1.0.0",
+  "html_url": "",
+  "assets": [
+    {
+      "name": "QuanturaSaver-Linux-1.0.0-amd64.deb",
+      "size": 89878236,
+      "browser_download_url": "/downloads/QuanturaSaver-Linux-1.0.0-amd64.deb"
+    },
+    {
+      "name": "QuanturaSaver-Linux-1.0.0-x86_64.AppImage",
+      "size": 115829514,
+      "browser_download_url": "/downloads/QuanturaSaver-Linux-1.0.0-x86_64.AppImage"
+    },
+    {
+      "name": "QuanturaSaver-Windows-1.0.0-x64-Portable.exe",
+      "size": 84519212,
+      "browser_download_url": "/downloads/QuanturaSaver-Windows-1.0.0-x64-Portable.exe"
+    },
+    {
+      "name": "QuanturaSaver-Windows-1.0.0-x64-Setup.exe",
+      "size": 90279243,
+      "browser_download_url": "/downloads/QuanturaSaver-Windows-1.0.0-x64-Setup.exe"
+    }
+  ]
+}
