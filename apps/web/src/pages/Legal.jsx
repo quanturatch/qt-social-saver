@@ -2,9 +2,14 @@ import { brand } from "@brand";
 
 export function PrivacyPage() {
   return (
+    <>
+    <div className="page-banner">
+      <div className="wrap">
+        <p className="eyebrow">Privacy</p>
+        <h1>Privacy policy</h1>
+      </div>
+    </div>
     <article className="page-narrow prose">
-      <p className="eyebrow">Privacy</p>
-      <h1>Privacy policy</h1>
       <p>Effective 17 December 2026. This policy covers the {brand.name} desktop app and this website, both published by {brand.publisher}.</p>
       <h2>The desktop app</h2>
       <p>The app runs on your computer. It does not have an account system. URLs you paste, files you save, and the download history stay in the app data folder on that computer unless you turn history off or clear it.</p>
@@ -16,14 +21,20 @@ export function PrivacyPage() {
       <h2>Contact</h2>
       <p>Questions about this policy: <a href={`mailto:${brand.contactEmail}`}>{brand.contactEmail}</a>.</p>
     </article>
+    </>
   );
 }
 
 export function TermsPage() {
   return (
+    <>
+    <div className="page-banner">
+      <div className="wrap">
+        <p className="eyebrow">Terms</p>
+        <h1>Terms of use</h1>
+      </div>
+    </div>
     <article className="page-narrow prose">
-      <p className="eyebrow">Terms</p>
-      <h1>Terms of use</h1>
       <p>Effective 17 December 2026. These terms cover the {brand.name} app and website from {brand.publisher}.</p>
       <h2>The tool</h2>
       <p>{brand.name} is a desktop interface for yt-dlp, gallery-dl, and ffmpeg. Those projects have their own licenses. {brand.publisher} does not host the media you download.</p>
@@ -35,5 +46,6 @@ export function TermsPage() {
       <h2>Contact</h2>
       <p>Questions: <a href={`mailto:${brand.contactEmail}`}>{brand.contactEmail}</a>.</p>
     </article>
+    </>
   );
 }

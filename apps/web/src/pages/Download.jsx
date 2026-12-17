@@ -49,14 +49,20 @@ export function DownloadPage() {
   const osLabel = tabs.find(([id]) => id === os)?.[1];
 
   return (
+    <>
+    <div className="page-banner">
+      <div className="wrap">
+        <p className="eyebrow">Installers</p>
+        <h1>Download {brand.name}</h1>
+        <p>Free desktop app to download videos, audio, and photos. The file runs on your laptop. This page is only where you get it.</p>
+      </div>
+    </div>
     <article className="page-narrow download-page">
       {loading ? <p className="loading-release" data-testid="release-loading">Loading latest release...</p> : null}
       {error ? <p className="banner error" data-testid="release-error">{error}. Could not load release information.</p> : null}
       {release ? (
         <>
-          <header className="center-head center">
-            <h1>Download {brand.name}</h1>
-            <p>Free desktop app to download videos, audio, and photos. The file runs on your laptop. This page is only where you get it.</p>
+          <header className="center-head">
             <p className="release-meta">
               <span className="version-pill">Latest: {release.tag_name}</span>
               {brand.githubUrl ? <a href={brand.githubUrl}>View release notes on GitHub</a> : null}
@@ -113,6 +119,7 @@ export function DownloadPage() {
         </>
       ) : null}
     </article>
+    </>
   );
 }
 

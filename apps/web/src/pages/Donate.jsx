@@ -13,11 +13,15 @@ export function DonatePage() {
   const [tab, setTab] = useState("options");
 
   return (
-    <article className="page-narrow">
-      <header className="center">
+    <>
+    <div className="page-banner">
+      <div className="wrap">
+        <p className="eyebrow">Support</p>
         <h1>Support {brand.name}</h1>
         <p>Every contribution helps keep the app and this site available. Thank you.</p>
-      </header>
+      </div>
+    </div>
+    <article className="page-narrow">
       <div className="os-tabs donate-tabs" role="tablist">
         <button type="button" role="tab" aria-selected={tab === "options"} onClick={() => setTab("options")}>Donation options</button>
         <button type="button" role="tab" aria-selected={tab === "about"} onClick={() => setTab("about")}>About and impact</button>
@@ -70,6 +74,7 @@ export function DonatePage() {
         </div>
       </section>
     </article>
+    </>
   );
 }
 

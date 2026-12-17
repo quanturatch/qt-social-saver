@@ -55,50 +55,33 @@ const tools = [
 export function HomePage() {
   return (
     <>
-      <section className="wrap center">
-        <span className="pill"><Icon name="spark" size={16} /> Free for Windows, Mac, and Linux</span>
-        <h1>{brand.name}: Desktop Media Downloader</h1>
-        <p className="lede">Download videos, audio, playlists, and image galleries from the sites you already use. The file runs on your computer. This site is where you get it.</p>
-        <div className="cta-row">
-          <Link className="button" to="/download"><Icon name="download" size={18} /> Download free</Link>
-          <a className="button ghost" href="#features">Explore features <Icon name="arrow" size={16} /></a>
-        </div>
-        <p className="meta">Version {brand.version} · Always free · Built by {brand.publisher}</p>
-        <div className="hero-visual">
-          <div className="hero-panel">
-            <div className="hero-layout">
-              <div className="hero-copy">
-                <img src="/logo.png" alt="" width="72" height="72" />
-                <strong>{brand.name}</strong>
-                <p>Desktop media downloader for the sites you already use. The file runs on your computer.</p>
-                <ul className="hero-chips">
-                  <li>Video downloads</li>
-                  <li>Audio extraction</li>
-                  <li>Playlists and galleries</li>
-                  <li>On your computer</li>
-                </ul>
-                <div className="hero-actions">
-                  <Link className="button" to="/download"><Icon name="download" size={18} /> Download free</Link>
-                  <span className="hero-version">v{brand.version} latest</span>
-                </div>
-              </div>
-              <div className="hero-app" aria-hidden="true">
-                <header><b>Download options</b><span>Pick a format</span></header>
-                <div className="seg"><span>Combined</span><span className="on">Video + audio</span><span>Audio only</span></div>
-                <div className="fmt"><i /> 1080p · en · mp4 <em>★ premium</em></div>
-                <div className="fmt"><i /> 720p · pt · webm</div>
-                <div className="fmt"><i /> audio · m4a · en</div>
-                <div className="go">Download selected</div>
-              </div>
+      <section className="agency-hero">
+        <div className="wrap hero-layout">
+          <div className="hero-copy">
+            <p className="eyebrow">Free for Windows, Mac, and Linux</p>
+            <h1>{brand.name}</h1>
+            <p className="lede">Desktop media downloader for the sites you already use. The file runs on your computer. This site is where you get it.</p>
+            <div className="cta-row">
+              <Link className="button" to="/download"><Icon name="download" size={18} /> Download free</Link>
+              <a className="button ghost" href="#features">Explore features <Icon name="arrow" size={16} /></a>
             </div>
-            <ul className="hero-facts">
-              <li><b>Desktop</b><span>Windows, Mac, Linux</span></li>
-              <li><b>Free</b><span>No account</span></li>
-              <li><b>yt-dlp</b><span>Video and audio</span></li>
-              <li><b>gallery-dl</b><span>Image galleries</span></li>
-            </ul>
+            <p className="meta">Version {brand.version} · Always free · Built by {brand.publisher}</p>
+          </div>
+          <div className="hero-app" aria-hidden="true">
+            <header><b>Download options</b><span>Pick a format</span></header>
+            <div className="seg"><span>Combined</span><span className="on">Video + audio</span><span>Audio only</span></div>
+            <div className="fmt"><i /> 1080p · en · mp4 <em>★ premium</em></div>
+            <div className="fmt"><i /> 720p · pt · webm</div>
+            <div className="fmt"><i /> audio · m4a · en</div>
+            <div className="go">Download selected</div>
           </div>
         </div>
+        <ul className="hero-facts wrap">
+          <li><b>Desktop</b><span>Windows, Mac, Linux</span></li>
+          <li><b>Free</b><span>No account</span></li>
+          <li><b>yt-dlp</b><span>Video and audio</span></li>
+          <li><b>gallery-dl</b><span>Image galleries</span></li>
+        </ul>
       </section>
 
       <section className="band-full">

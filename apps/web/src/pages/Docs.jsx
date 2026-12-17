@@ -227,6 +227,12 @@ export function DocsPage() {
 
   return (
     <div className="docs-page">
+      <div className="page-banner">
+        <div className="wrap">
+          <p className="eyebrow">Guide</p>
+          <p className="banner-title">Documentation</p>
+        </div>
+      </div>
       <button className="doc-toggle button ghost" type="button" aria-expanded={menu} onClick={() => setMenu((value) => !value)}>
         Toggle documentation menu
       </button>

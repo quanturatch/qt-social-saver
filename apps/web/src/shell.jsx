@@ -46,6 +46,7 @@ export function Shell({ children }) {
             {brand.githubUrl ? (
               <a className="external" href={brand.githubUrl}>GitHub <Icon name="external" size={14} /></a>
             ) : null}
+            <Link className="button nav-download" to="/download">Download</Link>
           </nav>
           <button
             type="button"
